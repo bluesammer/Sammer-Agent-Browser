@@ -1,0 +1,305 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #1e1e1e;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.control-tab-status-bar {
+  background: #2d2d2d;
+  border-bottom: 2px solid #007acc;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-connected {
+  background: #4caf50;
+}
+
+.status-disconnected {
+  background: #f44336;
+}
+
+.status-reconnecting {
+  background: #ff9800;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.tab-bar {
+  background: #252526;
+  border-bottom: 1px solid #3e3e42;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  overflow-x: auto;
+}
+
+.tab {
+  background: #2d2d2d;
+  border: 1px solid #3e3e42;
+  border-radius: 4px 4px 0 0;
+  padding: 8px 16px;
+  margin-right: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+  max-width: 200px;
+}
+
+.tab.active {
+  background: #1e1e1e;
+  border-bottom-color: #1e1e1e;
+}
+
+.tab-control-indicator {
+  color: #007acc;
+  font-weight: bold;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 300px;
+  background: #252526;
+  border-right: 1px solid #3e3e42;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-tabs {
+  display: flex;
+  border-bottom: 1px solid #3e3e42;
+}
+
+.sidebar-tab {
+  flex: 1;
+  padding: 12px;
+  background: #2d2d2d;
+  border: none;
+  color: #e0e0e0;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.sidebar-tab.active {
+  background: #1e1e1e;
+  border-bottom-color: #007acc;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #1e1e1e;
+}
+
+.button {
+  background: #007acc;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.button:hover {
+  background: #005a9e;
+}
+
+.button-danger {
+  background: #d32f2f;
+}
+
+.button-danger:hover {
+  background: #b71c1c;
+}
+
+.input {
+  background: #3e3e42;
+  border: 1px solid #555;
+  color: #e0e0e0;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.select {
+  background: #3e3e42;
+  border: 1px solid #555;
+  color: #e0e0e0;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #3e3e42;
+}
+
+.table th {
+  background: #2d2d2d;
+  font-weight: 600;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #252526;
+  border: 1px solid #3e3e42;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-body {
+  margin-bottom: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+}
+
+.checkbox {
+  margin-right: 8px;
+}
+
+.kill-switch {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+}
+
+.kill-switch-button {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.kill-switch-button.active {
+  background: #4caf50;
+}
+
+.command-bridge {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 100;
+}
+
+.command-input {
+  background: #252526;
+  border: 2px solid #007acc;
+  color: #e0e0e0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 400px;
+}
+
+.app-footer {
+  position: fixed;
+  bottom: 10px;
+  right: 16px;
+  font-size: 12px;
+  opacity: 0.6;
+  pointer-events: none;
+}
